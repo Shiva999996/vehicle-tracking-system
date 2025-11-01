@@ -1,0 +1,11 @@
+.container {
+  max-width: 1100px;
+}
+
+form input {
+  border-radius: 8px;
+}
+
+button {
+  border-radius: 6px;
+}

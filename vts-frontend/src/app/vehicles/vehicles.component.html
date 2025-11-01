@@ -1,0 +1,178 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4 fw-bold text-primary">Vehicle Management</h2>
+
+  <!--  Search Bar -->
+  <div class="input-group mb-4 shadow-sm">
+    <span class="input-group-text bg-primary text-white"><i class="bi bi-search"></i></span>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search by number, type, make, model, or organization..."
+      [(ngModel)]="keyword"
+      (input)="onSearchChange()"
+    />
+  </div>
+
+  <!--  Vehicle Form -->
+  <form (ngSubmit)="saveVehicle()" #vehicleForm="ngForm" class="mb-4 border p-4 rounded bg-light shadow-sm">
+    <h5 class="fw-bold mb-3 text-secondary">
+      {{ isEditMode ? ' Update Vehicle Details' : ' Add New Vehicle' }}
+    </h5>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">Vehicle Number *</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="vehicle.vehicleNumber"
+          name="vehicleNumber"
+          required
+        />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Vehicle Type</label>
+        <input type="text" class="form-control" [(ngModel)]="vehicle.vehicleType" name="vehicleType" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Chassis Number</label>
+        <input type="text" class="form-control" [(ngModel)]="vehicle.chassisNumber" name="chassisNumber" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Engine Number</label>
+        <input type="text" class="form-control" [(ngModel)]="vehicle.engineNumber" name="engineNumber" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Manufacturing Year</label>
+        <input type="number" class="form-control" [(ngModel)]="vehicle.manufacturingYear" name="manufacturingYear" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Load Capacity</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="vehicle.loadCarryingCapacity"
+          name="loadCarryingCapacity"
+        />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Make of Vehicle</label>
+        <input type="text" class="form-control" [(ngModel)]="vehicle.makeOfVehicle" name="makeOfVehicle" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Model Number</label>
+        <input type="text" class="form-control" [(ngModel)]="vehicle.modelNumber" name="modelNumber" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Body Type</label>
+        <input type="text" class="form-control" [(ngModel)]="vehicle.bodyType" name="bodyType" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Organisation Name</label>
+        <input type="text" class="form-control" [(ngModel)]="vehicle.organisationName" name="organisationName" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Device ID</label>
+        <input type="text" class="form-control" [(ngModel)]="vehicle.deviceID" name="deviceID" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">User ID *</label>
+        <input type="number" class="form-control" [(ngModel)]="vehicle.userID" name="userID" required />
+      </div>
+
+      <!-- Buttons -->
+      <div class="col-md-12 text-end mt-3">
+        <button type="submit" class="btn btn-primary me-2">
+          {{ isEditMode ? 'Update Vehicle' : 'Add Vehicle' }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="cancelEdit()"
+          *ngIf="isEditMode"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!--  Vehicles Table -->
+  <div class="table-responsive shadow-sm">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>#</th>
+          <th>Number</th>
+          <th>Type</th>
+          <th>Chassis No.</th>
+          <th>Engine No.</th>
+          <th>Year</th>
+          <th>Capacity</th>
+          <th>Make</th>
+          <th>Model</th>
+          <th>Body Type</th>
+          <th>Organisation</th>
+          <th>Device ID</th>
+          <th>User ID</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        <tr *ngFor="let v of vehicles; let i = index">
+          <td>{{ (page - 1) * pageSize + i + 1 }}</td>
+          <td>{{ v.vehicleNumber }}</td>
+          <td>{{ v.vehicleType }}</td>
+          <td>{{ v.chassisNumber }}</td>
+          <td>{{ v.engineNumber }}</td>
+          <td>{{ v.manufacturingYear }}</td>
+          <td>{{ v.loadCarryingCapacity }}</td>
+          <td>{{ v.makeOfVehicle }}</td>
+          <td>{{ v.modelNumber }}</td>
+          <td>{{ v.bodyType }}</td>
+          <td>{{ v.organisationName }}</td>
+          <td>{{ v.deviceID }}</td>
+          <td>{{ v.userID }}</td>
+          <td>
+            <button class="btn btn-sm btn-warning me-2" (click)="editVehicle(v)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteVehicle(v.vehicleID)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="vehicles.length === 0">
+          <td colspan="14" class="text-muted text-center">No vehicles found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!--  Pagination -->
+  <nav *ngIf="totalCount > pageSize" class="mt-3">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="page === 1">
+        <a class="page-link" (click)="changePage(page - 1)">Previous</a>
+      </li>
+
+      <li
+        class="page-item"
+        *ngFor="let p of [].constructor(Math.ceil(totalCount / pageSize)); let i = index"
+        [class.active]="page === i + 1"
+      >
+        <a class="page-link" (click)="changePage(i + 1)">{{ i + 1 }}</a>
+      </li>
+
+      <li class="page-item" [class.disabled]="page >= totalCount / pageSize">
+        <a class="page-link" (click)="changePage(page + 1)">Next</a>
+      </li>
+    </ul>
+  </nav>
+</div>

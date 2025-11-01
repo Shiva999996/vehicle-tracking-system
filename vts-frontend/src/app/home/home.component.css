@@ -1,0 +1,45 @@
+.home-container {
+  background: linear-gradient(to bottom right, #f9fafc, #eef3f9);
+  min-height: 100vh;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #007bff, #00b894);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.icon-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-card {
+  transition: all 0.3s ease-in-out;
+  border-radius: 20px;
+  background-color: #fff;
+}
+
+.hover-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.btn-lg {
+  border-radius: 50px;
+  padding: 10px 25px;
+}
+
+hr {
+  border-top: 2px solid rgba(0, 0, 0, 0.05);
+  width: 60%;
+  margin: 2rem auto;
+}
+
+footer p {
+  color: #666;
+}

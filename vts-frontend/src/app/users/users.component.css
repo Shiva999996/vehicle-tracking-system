@@ -1,0 +1,11 @@
+.container {
+  max-width: 1000px;
+}
+
+form {
+  background-color: #f8f9fa;
+}
+
+button {
+  min-width: 100px;
+}
