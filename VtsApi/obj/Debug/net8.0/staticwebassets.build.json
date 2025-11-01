@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "8YKmxpA+qwHQhBwCNki6Xb609BtsGLzVZDZuAFORd1E=",
+  "Source": "VtsApi",
+  "BasePath": "_content/VtsApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
